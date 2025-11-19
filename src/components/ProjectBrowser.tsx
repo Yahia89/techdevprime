@@ -44,7 +44,7 @@ export default function ProjectBrowser({
 
             {/* Instructions */}
             <div className="mt-4 pt-3 border-t border-white/10 text-white/50 text-sm space-y-1">
-                <div>↑/↓ Navigate • Enter View Details • 1-3 Jump to Project</div>
+                <div>↑/↓ Navigate • Enter View Details • 1-7 Jump to Project</div>
             </div>
         </div>
     );

@@ -5,6 +5,7 @@ import ProjectBrowser from './ProjectBrowser';
 import { projects, Project } from '@/data/projectsData';
 import { devJokes, devQuotes } from '@/data/funData';
 import * as extraCommands from '@/data/commands';
+import { certifications, experience } from '@/data/extraCommands';
 
 interface HistoryEntry {
     command: string;
@@ -20,6 +21,8 @@ const COMMANDS = {
                 <div><span className="text-cyan-400">about</span> - Learn more about me</div>
                 <div><span className="text-cyan-400">neofetch</span> - Display system info (developer stats)</div>
                 <div><span className="text-cyan-400">skills</span> - View skills with visual bars</div>
+                <div><span className="text-cyan-400">experience</span> - View work experience</div>
+                <div><span className="text-cyan-400">certifications</span> - View certifications & courses</div>
                 <div><span className="text-cyan-400">projects</span> - View my projects (interactive)</div>
                 <div><span className="text-cyan-400">github</span> - Show GitHub statistics</div>
                 <div><span className="text-cyan-400">contact</span> - Get in touch</div>
@@ -31,7 +34,6 @@ const COMMANDS = {
                 <div><span className="text-cyan-400">clear</span> - Clear the terminal</div>
                 <div><span className="text-cyan-400">repo</span> - View source code</div>
                 <div className="text-white/50 mt-2">Fun commands:</div>
-                <div><span className="text-cyan-400">matrix</span> - Enter the Matrix</div>
                 <div><span className="text-cyan-400">quote</span> - Random inspirational quote</div>
                 <div><span className="text-cyan-400">joke</span> - Random developer joke</div>
             </div>
@@ -41,11 +43,15 @@ const COMMANDS = {
 
     about: () => (
         <div className="space-y-2">
-            <div className="text-green-400">About Me</div>
+            <div className="text-green-400">About Yahia Alhejoj</div>
             <div className="ml-4 space-y-1">
-                <div>Hi! I'm a developer passionate about building great experiences.</div>
-                <div>I specialize in web development and modern technologies.</div>
-                <div>Always learning and exploring new tools.</div>
+                <div>4+ years of professional experience in software development with a strong focus on JavaScript and TypeScript.</div>
+                <div>Proficient in React and React Native for creating responsive, user-focused interfaces, including cross-platform/web via Expo and React Native Web.</div>
+                <div>Experienced with the full full-stack ecosystem: frontend + APIs + databases + deployment infrastructure + monitoring.</div>
+                <div>Led migration of multiple websites from WordPress to modern stacks using React with Vite and Expo Web, significantly improving performance, security, and scalability.</div>
+                <div>Entry-to-Medium-level DevOps and Cloud expertise with AWS, Google Cloud Platform, and Azure.</div>
+                <div className="mt-2 text-cyan-400">Specialties:</div>
+                <div className="ml-4">Full-stack development, Cloud architecture, DevOps practices, Performance optimization</div>
             </div>
         </div>
     ),
@@ -54,9 +60,10 @@ const COMMANDS = {
         <div className="space-y-2">
             <div className="text-green-400">Contact Information</div>
             <div className="ml-4 space-y-1">
-                <div>Email: <span className="text-cyan-400">your.email@example.com</span></div>
-                <div>GitHub: <span className="text-cyan-400">github.com/yourusername</span></div>
-                <div>LinkedIn: <span className="text-cyan-400">linkedin.com/in/yourprofile</span></div>
+                <div>Email: <span className="text-cyan-400">Yahiaalhejoj@yahoo.com</span></div>
+                <div>Phone: <span className="text-cyan-400">(424) 205-9772</span></div>
+                <div>LinkedIn: <a href="http://www.linkedin.com/in/yahiaalhejoj" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">linkedin.com/in/yahiaalhejoj</a></div>
+                <div>GitHub: <span className="text-cyan-400">https://github.com/Yahia89</span></div>
             </div>
         </div>
     ),
@@ -65,14 +72,15 @@ const COMMANDS = {
 
     repo: () => (
         <div className="text-white/90">
-            Opening repository: <span className="text-cyan-400 underline">github.com/yourusername/portfolio</span>
+            Opening repository: <a href="https://github.com/Yahia89/techdevprime" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">github.com/yahiaalhejoj/techdevprime</a>
         </div>
     ),
 
     neofetch: extraCommands.neofetch,
     skills: extraCommands.skills,
+    experience: experience,
+    certifications: certifications,
     github: extraCommands.github,
-    matrix: extraCommands.matrix,
     quote: extraCommands.quote,
     joke: extraCommands.joke,
 };
@@ -91,6 +99,7 @@ export default function Terminal() {
    ██║   ██║  ██║██║  ██║██║██║  ██║
    ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝`}
                     </pre>
+                    <div className="text-white/70">Welcome to my terminal! i hope you like it.</div>
                     <div className="text-white/70">Type <span className="text-cyan-400">help</span> to see available commands.</div>
                 </div>
             ),
@@ -102,8 +111,26 @@ export default function Terminal() {
     const [commandHistory, setCommandHistory] = useState<string[]>([]);
     const [historyIndex, setHistoryIndex] = useState(-1);
     const [currentDirectory, setCurrentDirectory] = useState('~');
+    const [currentTime, setCurrentTime] = useState('');
+    const [autocompleteSuggestion, setAutocompleteSuggestion] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
     const terminalRef = useRef<HTMLDivElement>(null);
+
+    // Update time every second
+    useEffect(() => {
+        const updateTime = () => {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            setCurrentTime(`${hours}:${minutes}:${seconds}`);
+        };
+
+        updateTime(); // Set initial time
+        const interval = setInterval(updateTime, 1000);
+
+        return () => clearInterval(interval);
+    }, []);
 
     useEffect(() => {
         // Auto-scroll to bottom
@@ -133,7 +160,7 @@ export default function Terminal() {
                     const project = projects[selectedProjectIndex];
                     showProjectDetails(project);
                     setInteractiveMode(null);
-                } else if (['1', '2', '3'].includes(e.key)) {
+                } else if (['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
                     e.preventDefault();
                     const index = parseInt(e.key) - 1;
                     if (index < projects.length) {
@@ -268,14 +295,40 @@ export default function Terminal() {
         setHistory((prev) => [...prev, { command: trimmedCmd, output }]);
     };
 
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setInput(value);
+
+        // Find autocomplete suggestion
+        if (value.length > 0) {
+            const allCommands = Object.keys(COMMANDS).concat(['projects', 'cd', 'ls', 'clear']);
+            // Sort by length (longer first) to prioritize 'projects' over 'pwd'
+            const matches = allCommands
+                .filter(cmd => cmd.startsWith(value.toLowerCase()) && cmd !== value.toLowerCase())
+                .sort((a, b) => b.length - a.length);
+            setAutocompleteSuggestion(matches[0] || '');
+        } else {
+            setAutocompleteSuggestion('');
+        }
+    };
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         handleCommand(input);
         setInput('');
+        setAutocompleteSuggestion('');
         setHistoryIndex(-1);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        // Handle Tab for autocomplete
+        if (e.key === 'Tab' && autocompleteSuggestion) {
+            e.preventDefault();
+            setInput(autocompleteSuggestion);
+            setAutocompleteSuggestion('');
+            return;
+        }
+
         if (e.key === 'ArrowUp') {
             e.preventDefault();
             if (commandHistory.length > 0) {
@@ -308,15 +361,15 @@ export default function Terminal() {
         <div
             ref={terminalRef}
             onClick={focusInput}
-            className="h-full bg-[#1e1e1e] p-4 overflow-y-auto font-mono text-sm cursor-text"
+            className="terminal-content h-full bg-[#1e1e1e] p-4 overflow-y-auto font-mono text-sm cursor-text"
         >
             {/* History */}
             {history.map((entry, index) => (
                 <div key={index} className="mb-3">
                     {entry.command && (
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-1 mb-1">
                             <span className="text-green-400">➜</span>
-                            <span className="text-cyan-400">{currentDirectory}</span>
+                            <span className="text-cyan-400">root@{currentTime}:{currentDirectory}</span>
                             <span className="text-white/90">{entry.command}</span>
                         </div>
                     )}
@@ -339,19 +392,28 @@ export default function Terminal() {
 
             {/* Input Line - Hidden in interactive mode */}
             {!interactiveMode && (
-                <form onSubmit={handleSubmit} className="flex items-center gap-2">
+                <form onSubmit={handleSubmit} className="flex items-center gap-1">
                     <span className="text-green-400">➜</span>
-                    <span className="text-cyan-400">{currentDirectory}</span>
-                    <input
-                        ref={inputRef}
-                        type="text"
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        className="flex-1 bg-transparent outline-none text-white/90 caret-white"
-                        autoFocus
-                        spellCheck={false}
-                    />
+                    <span className="text-cyan-400">root@{currentTime}:{currentDirectory}</span>
+                    <div className="relative flex-1">
+                        <input
+                            ref={inputRef}
+                            type="text"
+                            value={input}
+                            onChange={handleInputChange}
+                            onKeyDown={handleKeyDown}
+                            className="w-full bg-transparent outline-none text-white/90 caret-white relative z-10"
+                            autoFocus
+                            spellCheck={false}
+                        />
+                        {/* Autocomplete suggestion overlay */}
+                        {autocompleteSuggestion && (
+                            <div className="absolute top-0 left-0 pointer-events-none text-white/30">
+                                {input}
+                                <span className="text-white/30">{autocompleteSuggestion.slice(input.length)}</span>
+                            </div>
+                        )}
+                    </div>
                 </form>
             )}
         </div>

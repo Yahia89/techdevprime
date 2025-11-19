@@ -1,12 +1,68 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
 
 interface WindowFrameProps {
     children: React.ReactNode;
 }
 
 export default function WindowFrame({ children }: WindowFrameProps) {
+    const [size, setSize] = useState({ width: 900, height: 600 });
+    const [isResizing, setIsResizing] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const resizeDirection = useRef<string>('');
+
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            if (!isResizing || !containerRef.current) return;
+
+            const container = containerRef.current;
+            const rect = container.getBoundingClientRect();
+            const direction = resizeDirection.current;
+
+            let newWidth = size.width;
+            let newHeight = size.height;
+
+            if (direction.includes('e')) {
+                newWidth = Math.max(400, e.clientX - rect.left);
+            }
+            if (direction.includes('s')) {
+                newHeight = Math.max(300, e.clientY - rect.top);
+            }
+            if (direction.includes('w')) {
+                newWidth = Math.max(400, rect.right - e.clientX);
+            }
+
+            setSize({ width: newWidth, height: newHeight });
+        };
+
+        const handleMouseUp = () => {
+            setIsResizing(false);
+            resizeDirection.current = '';
+        };
+
+        if (isResizing) {
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+        }
+
+        return () => {
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+        };
+    }, [isResizing, size]);
+
+    const startResize = (direction: string) => {
+        setIsResizing(true);
+        resizeDirection.current = direction;
+    };
+
     return (
-        <div className="w-full max-w-4xl h-[600px] rounded-lg overflow-hidden shadow-2xl bg-black/90 backdrop-blur-xl border border-white/10">
+        <div
+            ref={containerRef}
+            className="rounded-lg overflow-hidden shadow-2xl bg-black/90 backdrop-blur-xl border border-white/10 relative"
+            style={{ width: `${size.width}px`, height: `${size.height}px` }}
+        >
             {/* macOS Window Controls */}
             <div className="h-8 bg-[#2d2d2d] flex items-center px-3 border-b border-white/5">
                 <div className="flex gap-2">
@@ -29,6 +85,20 @@ export default function WindowFrame({ children }: WindowFrameProps) {
             <div className="h-[calc(100%-2rem)] overflow-hidden">
                 {children}
             </div>
+
+            {/* Resize Handles */}
+            <div
+                className="absolute right-0 top-8 bottom-0 w-1 cursor-ew-resize hover:bg-cyan-400/30 transition-colors"
+                onMouseDown={() => startResize('e')}
+            />
+            <div
+                className="absolute left-0 bottom-0 right-0 h-1 cursor-ns-resize hover:bg-cyan-400/30 transition-colors"
+                onMouseDown={() => startResize('s')}
+            />
+            <div
+                className="absolute right-0 bottom-0 w-3 h-3 cursor-nwse-resize hover:bg-cyan-400/50 transition-colors"
+                onMouseDown={() => startResize('se')}
+            />
         </div>
     );
 }
