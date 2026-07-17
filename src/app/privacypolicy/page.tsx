@@ -137,9 +137,44 @@ export default function PrivacyPolicy() {
                     <p className="text-slate-400 mt-1 max-w-xl">
                       Mindful puzzles and maze progression state syncing. Built for focused, tracker-free enjoyment.
                     </p>
-                    <div className="flex items-center gap-2 mt-3 text-xs text-indigo-400 font-mono bg-indigo-950/30 border border-indigo-900/50 px-2 py-1 rounded-md w-fit">
-                      <span>Last Updated:</span>
-                      <span>July 14, 2026</span>
+                    <div className="flex flex-wrap items-center gap-4 mt-4">
+                      <div className="flex items-center gap-2 text-xs text-indigo-400 font-mono bg-indigo-950/30 border border-indigo-900/50 px-2 py-1 rounded-md w-fit">
+                        <span>Last Updated:</span>
+                        <span>July 14, 2026</span>
+                      </div>
+                      <div className="flex flex-wrap gap-2.5">
+                        <a
+                          href="https://apps.apple.com/us/app/mazify-find-your-core/id6760993328"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3 h-10 rounded-lg bg-black hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-white transition-all duration-200 shadow-md select-none active:scale-[0.98]"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.48C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.08 16.74 19.67 18.11 18.71 19.5ZM15.97 4.17C16.63 3.37 17.07 2.28 16.95 1C15.85 1.04 14.51 1.73 13.72 2.66C13.07 3.42 12.5 4.5 12.64 5.77C13.87 5.87 15.12 5.17 15.97 4.17Z"/>
+                          </svg>
+                          <div className="flex flex-col text-left">
+                            <span className="text-[7.5px] leading-none text-slate-400 font-sans tracking-wide">Download on the</span>
+                            <span className="text-[11px] font-semibold leading-tight text-white font-sans mt-0.5">App Store</span>
+                          </div>
+                        </a>
+                        <a
+                          href="https://play.google.com/store/apps/details?id=com.anonymous.labyrinthMaze"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3 h-10 rounded-lg bg-black hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-white transition-all duration-200 shadow-md select-none active:scale-[0.98]"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 20.2857V3.71429C3 3.12571 3.48343 2.65143 4.07714 2.62857L13.8057 12.3571L3 20.2857Z" fill="#0057E7"/>
+                            <path d="M16.92 9.24571L13.8057 12.3571L4.07714 2.62857C4.248 2.59429 4.42514 2.57143 4.60571 2.57143C5.16857 2.57143 5.67429 2.85714 5.98286 3.29143L16.92 9.24571Z" fill="#00875A"/>
+                            <path d="M20.6571 11.2743C21.1143 11.5229 21.1143 12.1829 20.6571 12.4314L16.92 14.4686L13.8057 12.3571L16.92 9.24571L20.6571 11.2743Z" fill="#F4B400"/>
+                            <path d="M16.92 14.4686L5.98286 20.4229C5.67429 20.8571 5.16857 21.1429 4.60571 21.1429C4.42514 21.1429 4.248 21.12 4.07714 21.0857L13.8057 12.3571L16.92 14.4686Z" fill="#DB4437"/>
+                          </svg>
+                          <div className="flex flex-col text-left">
+                            <span className="text-[7.5px] leading-none text-slate-400 font-sans tracking-wider">GET IT ON</span>
+                            <span className="text-[11px] font-semibold leading-tight text-white font-sans mt-0.5">Google Play</span>
+                          </div>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -282,9 +317,27 @@ export default function PrivacyPolicy() {
                     <p className="text-slate-400 mt-1 max-w-xl">
                       Advanced interactive studio styling and automated context processing.
                     </p>
-                    <div className="flex items-center gap-2 mt-3 text-xs text-indigo-400 font-mono bg-indigo-950/30 border border-indigo-900/50 px-2 py-1 rounded-md w-fit">
-                      <span>Last Updated:</span>
-                      <span>July 14, 2026</span>
+                    <div className="flex flex-wrap items-center gap-4 mt-4">
+                      <div className="flex items-center gap-2 text-xs text-indigo-400 font-mono bg-indigo-950/30 border border-indigo-900/50 px-2 py-1 rounded-md w-fit">
+                        <span>Last Updated:</span>
+                        <span>July 14, 2026</span>
+                      </div>
+                      <div className="flex flex-wrap gap-2.5">
+                        <a
+                          href="https://apps.apple.com/us/app/haircuts-ai/id6747010834"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3 h-10 rounded-lg bg-black hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-white transition-all duration-200 shadow-md select-none active:scale-[0.98]"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.48C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.08 16.74 19.67 18.11 18.71 19.5ZM15.97 4.17C16.63 3.37 17.07 2.28 16.95 1C15.85 1.04 14.51 1.73 13.72 2.66C13.07 3.42 12.5 4.5 12.64 5.77C13.87 5.87 15.12 5.17 15.97 4.17Z"/>
+                          </svg>
+                          <div className="flex flex-col text-left">
+                            <span className="text-[7.5px] leading-none text-slate-400 font-sans tracking-wide">Download on the</span>
+                            <span className="text-[11px] font-semibold leading-tight text-white font-sans mt-0.5">App Store</span>
+                          </div>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
