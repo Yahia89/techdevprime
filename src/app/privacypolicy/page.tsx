@@ -5,9 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function PrivacyPolicy() {
-  const [activeTab, setActiveTab] = useState<
-    "mazify" | "haircuts-ai" | "link-o"
-  >("mazify");
+  const [activeTab, setActiveTab] = useState<"mazify" | "haircuts-ai">("mazify");
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -18,12 +16,6 @@ export default function PrivacyPolicy() {
         hash === "#haircuts_ai"
       ) {
         setActiveTab("haircuts-ai");
-      } else if (
-        hash === "#link-o" ||
-        hash === "#linko" ||
-        hash === "#link_o"
-      ) {
-        setActiveTab("link-o");
       } else if (hash === "#mazify") {
         setActiveTab("mazify");
       }
@@ -36,7 +28,7 @@ export default function PrivacyPolicy() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  const selectTab = (tab: "mazify" | "haircuts-ai" | "link-o") => {
+  const selectTab = (tab: "mazify" | "haircuts-ai") => {
     setActiveTab(tab);
     window.history.pushState(null, "", `#${tab}`);
   };
@@ -81,10 +73,10 @@ export default function PrivacyPolicy() {
         </header>
 
         {/* Tab Controls */}
-        <div className="flex p-1 bg-slate-900/60 border border-slate-800/80 rounded-xl mb-12 max-w-lg backdrop-blur-sm">
+        <div className="flex p-1 bg-slate-900/60 border border-slate-800/80 rounded-xl mb-12 max-w-md backdrop-blur-sm">
           <button
             onClick={() => selectTab("mazify")}
-            className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-3 sm:px-4 rounded-lg text-sm font-medium transition-all duration-300 relative cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-3 py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 relative cursor-pointer ${
               activeTab === "mazify"
                 ? "text-white"
                 : "text-slate-400 hover:text-slate-200"
@@ -106,7 +98,7 @@ export default function PrivacyPolicy() {
           </button>
           <button
             onClick={() => selectTab("haircuts-ai")}
-            className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-3 sm:px-4 rounded-lg text-sm font-medium transition-all duration-300 relative cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-3 py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 relative cursor-pointer ${
               activeTab === "haircuts-ai"
                 ? "text-white"
                 : "text-slate-400 hover:text-slate-200"
@@ -126,34 +118,12 @@ export default function PrivacyPolicy() {
             />
             Haircuts AI
           </button>
-          <button
-            onClick={() => selectTab("link-o")}
-            className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-3 sm:px-4 rounded-lg text-sm font-medium transition-all duration-300 relative cursor-pointer ${
-              activeTab === "link-o"
-                ? "text-white"
-                : "text-slate-400 hover:text-slate-200"
-            }`}
-          >
-            {activeTab === "link-o" && (
-              <motion.div
-                layoutId="activeTabGlow"
-                className="absolute inset-0 bg-slate-800 rounded-lg -z-10 border border-slate-700/50"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              />
-            )}
-            <img
-              src="/link-o-icon.png"
-              alt="Link-O icon"
-              className="w-5 h-5 rounded-md object-cover shadow-sm border border-slate-700/30"
-            />
-            Link-O
-          </button>
         </div>
 
         {/* Content Area */}
         <div className="relative min-h-[500px]">
           <AnimatePresence mode="wait">
-            {activeTab === "mazify" && (
+            {activeTab === "mazify" ? (
               <motion.div
                 key="mazify"
                 initial={{ opacity: 0, y: 15 }}
@@ -354,7 +324,7 @@ export default function PrivacyPolicy() {
                         <li>
                           <strong>RevenueCat:</strong> Secure in-app purchase
                           state management and receipt validation without
-                          storing payment credentials or user data.
+                          storing payment credentials.
                         </li>
                       </ul>
                       <p>
@@ -416,9 +386,7 @@ export default function PrivacyPolicy() {
                   </div>
                 </div>
               </motion.div>
-            )}
-
-            {activeTab === "haircuts-ai" && (
+            ) : (
               <motion.div
                 key="haircuts-ai"
                 initial={{ opacity: 0, y: 15 }}
@@ -638,213 +606,6 @@ export default function PrivacyPolicy() {
                       <p className="text-slate-400 text-sm mt-1">
                         Maintained by TechDevPrime. Reach out with feedback or
                         support inquiries.
-                      </p>
-                    </div>
-                    <a
-                      href="mailto:info@techdevprime.com"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-950/30"
-                    >
-                      info@techdevprime.com
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === "link-o" && (
-              <motion.div
-                key="link-o"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="space-y-12"
-              >
-                {/* App Brand Header */}
-                <div className="flex flex-col md:flex-row md:items-center gap-6 pb-8 border-b border-slate-900">
-                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden border border-slate-800/80 shadow-xl bg-slate-900 flex-shrink-0">
-                    <img
-                      src="/link-o-icon.png"
-                      alt="Link-O Icon"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
-                      Link-O
-                    </h2>
-                    <p className="text-slate-400 mt-1 max-w-xl">
-                      Mindful puzzles and link progression state syncing. Built
-                      for focused, tracker-free enjoyment.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-4 mt-4">
-                      <div className="flex items-center gap-2 text-xs text-indigo-400 font-mono bg-indigo-950/30 border border-indigo-900/50 px-2 py-1 rounded-md w-fit">
-                        <span>Last Updated:</span>
-                        <span>August 20, 2026</span>
-                      </div>
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono select-none">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>Coming Soon to App Store &amp; Google Play</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Policy Clauses */}
-                <div className="grid gap-8">
-                  {/* Card 1 */}
-                  <div className="bg-slate-900/40 border border-slate-900 p-6 md:p-8 rounded-2xl relative overflow-hidden group hover:border-slate-800/80 transition-colors duration-300">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/10 via-transparent to-transparent pointer-events-none" />
-
-                    <h3 className="text-lg md:text-xl font-medium text-white mb-4 flex items-center gap-3">
-                      <span className="text-indigo-400 text-sm font-mono bg-indigo-950/50 border border-indigo-900/50 w-6 h-6 rounded-full flex items-center justify-center">
-                        1
-                      </span>
-                      Information We Collect (And What We Don't)
-                    </h3>
-                    <div className="space-y-4 text-slate-400 leading-relaxed text-sm md:text-base max-w-[70ch]">
-                      <p>
-                        <strong>
-                          We do not collect, store, or share any of your
-                          personal data.
-                        </strong>{" "}
-                        The app is built with absolute local-first integrity.
-                      </p>
-                      <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-400/90 text-sm">
-                        <li>
-                          <strong>Level Progression:</strong> We only track and
-                          store your game level progression, achievements, and
-                          statistics to ensure your game state is saved. This
-                          progression is saved locally on your device or linked
-                          securely to your platform's cloud storage services
-                          (Apple iCloud / Google Play Games Services).
-                        </li>
-                        <li>
-                          <strong>No Ads or Tracking:</strong> The Game does not
-                          contain any advertisements, tracking SDKs, or
-                          marketing tools. We do not sell or share any
-                          information with third parties.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Card 2 */}
-                  <div className="bg-slate-900/40 border border-slate-900 p-6 md:p-8 rounded-2xl relative overflow-hidden group hover:border-slate-800/80 transition-colors duration-300">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/10 via-transparent to-transparent pointer-events-none" />
-
-                    <h3 className="text-lg md:text-xl font-medium text-white mb-4 flex items-center gap-3">
-                      <span className="text-indigo-400 text-sm font-mono bg-indigo-950/50 border border-indigo-900/50 w-6 h-6 rounded-full flex items-center justify-center">
-                        2
-                      </span>
-                      Authentication and Sign-In Services
-                    </h3>
-                    <div className="space-y-4 text-slate-400 leading-relaxed text-sm md:text-base max-w-[70ch]">
-                      <p>
-                        To allow syncing game progression across your devices,
-                        we support platform-specific sign-in services:
-                      </p>
-                      <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-400/90 text-sm">
-                        <li>
-                          <strong>iOS (Apple):</strong> We use{" "}
-                          <em>Sign in with Apple</em>. Apple shares a unique,
-                          random user ID with us to manage your account. You can
-                          choose to hide your personal email address during this
-                          process.
-                        </li>
-                        <li>
-                          <strong>Android (Google):</strong> We use{" "}
-                          <em>Sign in with Google</em>. Google shares a unique
-                          user identifier to link your game progression.
-                        </li>
-                      </ul>
-                      <p className="text-xs text-slate-500 font-mono mt-3">
-                        These credentials are only used to verify your identity
-                        and retrieve your saved game progression. They are never
-                        shared, sold, or used for tracking purposes.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card 3 */}
-                  <div className="bg-slate-900/40 border border-slate-900 p-6 md:p-8 rounded-2xl relative overflow-hidden group hover:border-slate-800/80 transition-colors duration-300">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/10 via-transparent to-transparent pointer-events-none" />
-
-                    <h3 className="text-lg md:text-xl font-medium text-white mb-4 flex items-center gap-3">
-                      <span className="text-indigo-400 text-sm font-mono bg-indigo-950/50 border border-indigo-900/50 w-6 h-6 rounded-full flex items-center justify-center">
-                        3
-                      </span>
-                      In-App Purchases and Restore Purchases
-                    </h3>
-                    <div className="space-y-4 text-slate-400 leading-relaxed text-sm md:text-base max-w-[70ch]">
-                      <p>
-                        Our Game offers in-app purchases. All transactions and
-                        purchase verifications are processed securely through
-                        official app stores and our purchasing infrastructure
-                        powered by <strong>RevenueCat</strong>:
-                      </p>
-                      <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-400/90 text-sm">
-                        <li>
-                          <strong>Apple App Store:</strong> For iOS devices.
-                        </li>
-                        <li>
-                          <strong>Google Play Store:</strong> For Android
-                          devices.
-                        </li>
-                        <li>
-                          <strong>RevenueCat:</strong> Secure in-app purchase
-                          state management and receipt validation without
-                          storing payment credentials.
-                        </li>
-                      </ul>
-                      <p>
-                        We do not collect or store your billing information or
-                        credit card numbers. We provide a{" "}
-                        <strong>Restore Purchases</strong> feature within the
-                        game settings to restore any previous purchases
-                        associated with your Apple or Google ID.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card 4 */}
-                  <div className="bg-slate-900/40 border border-slate-900 p-6 md:p-8 rounded-2xl relative overflow-hidden group hover:border-slate-800/80 transition-colors duration-300">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/10 via-transparent to-transparent pointer-events-none" />
-
-                    <h3 className="text-lg md:text-xl font-medium text-white mb-4 flex items-center gap-3">
-                      <span className="text-indigo-400 text-sm font-mono bg-indigo-950/50 border border-indigo-900/50 w-6 h-6 rounded-full flex items-center justify-center">
-                        4
-                      </span>
-                      Data Retention and Account Deletion
-                    </h3>
-                    <div className="space-y-4 text-slate-400 leading-relaxed text-sm md:text-base max-w-[70ch]">
-                      <p>You have complete control over your data.</p>
-                      <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-400/90 text-sm">
-                        <li>
-                          If you wish to delete your account and all associated
-                          progression data, you can do so directly from the
-                          game's settings menu by selecting the{" "}
-                          <strong>Delete Account</strong> option.
-                        </li>
-                        <li>
-                          Alternatively, you may contact us to purge your
-                          record. Once deletion is confirmed, all progression
-                          data linked to your account is permanently deleted and
-                          cannot be recovered.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Contact Section */}
-                  <div className="bg-slate-900/20 border border-dashed border-slate-800 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                    <div>
-                      <h4 className="font-semibold text-white">
-                        Questions &amp; Support
-                      </h4>
-                      <p className="text-slate-400 text-sm mt-1">
-                        Need assistance with account deletion or progression
-                        restore?
                       </p>
                     </div>
                     <a
